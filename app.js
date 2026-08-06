@@ -5,16 +5,16 @@
 // Active Primary Cloud API Endpoint
 const DEFAULT_CLOUD_API_URL = "https://jsonblob.com/api/jsonBlob/019fc2df-784d-779a-a563-9add0445d984";
 
-// Default Production Firebase Credentials for lala-halwai
+// Default Production Firebase Credentials for sample-37bfa
 const DEFAULT_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyCrCzx8wBbUayGEIbzN2xfLqrxrpaEvFYQ",
-  authDomain: "lala-halwai.firebaseapp.com",
-  databaseURL: "https://lala-halwai-default-rtdb.firebaseio.com",
-  projectId: "lala-halwai",
-  storageBucket: "lala-halwai.firebasestorage.app",
-  messagingSenderId: "691713785616",
-  appId: "1:691713785616:web:7dbc9baa1019a8b698ef95",
-  measurementId: "G-X1LKQHNVKL"
+  apiKey: "AIzaSyDVjE1AxNVTDTj25hIS_mbqudi8svpZMT0",
+  authDomain: "sample-37bfa.firebaseapp.com",
+  databaseURL: "https://sample-37bfa-default-rtdb.firebaseio.com",
+  projectId: "sample-37bfa",
+  storageBucket: "sample-37bfa.firebasestorage.app",
+  messagingSenderId: "250903689235",
+  appId: "1:250903689235:web:c6369f40b73e040e7a67e6",
+  measurementId: "G-70D56ZHRFM"
 };
 
 function initFirebaseEngine() {
@@ -24,6 +24,10 @@ function initFirebaseEngine() {
     try {
       config = JSON.parse(savedConfig);
     } catch (e) {}
+  }
+
+  if (config && !config.databaseURL && config.projectId) {
+    config.databaseURL = `https://${config.projectId}-default-rtdb.firebaseio.com`;
   }
 
   if (typeof firebase !== "undefined" && config && config.databaseURL) {
@@ -1179,8 +1183,11 @@ function setupEventListeners() {
       }
       try {
         const parsed = JSON.parse(input);
+        if (!parsed.databaseURL && parsed.projectId) {
+          parsed.databaseURL = `https://${parsed.projectId}-default-rtdb.firebaseio.com`;
+        }
         if (!parsed.databaseURL) {
-          showToast("Firebase JSON must contain a valid databaseURL!", "error");
+          showToast("Firebase JSON must contain a valid databaseURL or projectId!", "error");
           return;
         }
         localStorage.setItem("FIREBASE_CONFIG_JSON", JSON.stringify(parsed));
